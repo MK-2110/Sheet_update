@@ -320,7 +320,7 @@ def call_ai_parse(pcfg: dict, model_name: str, api_key: str, prompt_text: str, m
             f"Include only days with actual work mentioned."
         )},
     ]
-    return json.loads(_llm(pcfg, api_key, msgs))
+    return json.loads(_llm(pcfg, model_name, api_key, msgs))
 
 # ─────────────────────────────────────────────────────────────────────────────
 # SIDEBAR
