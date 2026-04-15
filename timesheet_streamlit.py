@@ -336,12 +336,14 @@ with st.sidebar:
     model_name = st.selectbox("AI Model", pcfg["models"], index=0)
     
     st.caption(f"✦ {pcfg['note']}")
-    api_key = os.getenv(pcfg["key_env"])
+    # Try to get API key from st.secrets (Cloud) first, then os.getenv (Local)
+    key_name = pcfg["key_env"]
+    api_key = st.secrets.get(key_name) or os.getenv(key_name)
     
     if api_key:
-        st.success(f"{pcfg['key_env']} found in .env ✅")
+        st.success(f"{key_name} detected ✅", icon="✅")
     else:
-        st.error(f"Missing {pcfg['key_env']} in .env file", icon="⚠️")
+        st.error(f"Missing {key_name}. Add it to Secrets (Cloud) or .env (Local).", icon="⚠️")
 
     st.divider()
     st.markdown('<div class="sec-title">👤 Employee Info</div>', unsafe_allow_html=True)
